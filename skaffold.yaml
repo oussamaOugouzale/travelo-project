@@ -1,0 +1,30 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: travelo
+
+build:
+  local:
+    push: false
+  artifacts:
+    - image: oussama4525/travelo-backend
+      context: travelo_backend
+      docker:
+        dockerfile: Dockerfile
+    - image: oussama4525/travelo-frontend
+      context: travelo_frontend
+      docker:
+        dockerfile: Dockerfile
+
+manifests:
+  rawYaml:
+    - k8s/base/namespace/namespace.yaml
+    - k8s/base/config/*.yaml
+    - k8s/base/database/*.yaml
+    - k8s/base/backend/*.yaml
+    - k8s/base/frontend/*.yaml
+    - k8s/base/security/*.yaml
+    - k8s/base/ingress/*.yaml
+
+deploy:
+  kubectl: {}
