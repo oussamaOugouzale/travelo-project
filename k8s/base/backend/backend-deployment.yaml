@@ -15,6 +15,18 @@ spec:
       labels:
         app: travelo-backend
     spec:
+      initContainers:
+        - name: wait-for-mysql
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z travelo-database 3306; do
+                echo "Waiting for MySQL..."
+                sleep 5
+              done
+              echo "MySQL is ready."
       containers:
         - name: travelo-backend
           image: oussama4525/travelo-backend:1.2
